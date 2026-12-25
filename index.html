@@ -1,0 +1,672 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Play Verse — Loja de Apps e Jogos</title><meta name="description" content="Play Verse — PVSR PLAY BY PVSR HOLDING TECH. Jogos e aplicativos de Pedro Reis e da comunidade: baixe, jogue e publique o seu.">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#050505"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Play Verse"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{background:#060a15;color:#f2f5ff;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:hidden}
+button{font:inherit;cursor:pointer}input,select,textarea{font:inherit}
+:root{--cyan:#3fd6f2;--cyan2:#22b8e6;--violet:#a855f7;--gold:#f5c542;--card:#101828;--card2:#0c1322;--line:#1e2a45;--mut:#93a3c4}
+.app{display:grid;grid-template-columns:236px minmax(0,1fr);min-height:100vh}
+/* SIDEBAR PC */
+.side{background:#0a101f;border-right:1px solid var(--line);padding:20px 14px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:4px}
+.logo{display:flex;align-items:center;gap:9px;font-size:21px;font-weight:900;letter-spacing:.4px;padding:2px 8px 18px}
+.logo .tri{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--cyan),var(--violet) 60%,#ec4899);display:grid;place-items:center;color:#fff;font-size:15px;flex:none}
+.logo b{background:linear-gradient(90deg,#7c6cf0,var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.side a,.side button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:1px solid transparent;color:#c3cfe8;text-decoration:none;font-size:14.5px;font-weight:600;padding:10px 12px;border-radius:10px}
+.side a:hover,.side button:hover{background:#111b31}.side .on{background:#0d2436;border-color:#155e75;color:var(--cyan)}
+.side .sp{flex:1}.side .foot{font-size:10.5px;color:var(--mut);line-height:1.6;padding:8px}
+/* MAIN */
+.main{min-width:0;padding:0 28px 70px}
+.topbar{display:flex;align-items:center;gap:26px;padding:16px 0 14px;position:sticky;top:0;background:rgba(6,10,21,.92);backdrop-filter:blur(14px);z-index:30}
+.topbar nav{display:flex;gap:24px;font-size:14.5px;font-weight:600;color:#dbe4f7;white-space:nowrap}
+.topbar nav button{background:none;border:0;color:inherit;font-weight:600}.topbar nav button:hover{color:var(--cyan)}
+.search{margin-left:auto;flex:0 1 420px;display:flex;align-items:center;gap:9px;background:#141d33;border:1px solid #243354;border-radius:999px;padding:10px 16px;color:var(--mut)}
+.search input{flex:1;min-width:0;background:none;border:0;outline:0;color:#fff;font-size:14px}
+.iconbtn{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#101828;color:#dbe4f7;display:grid;place-items:center;font-size:16px;flex:none}
+.avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#f59e0b,#ec4899);display:grid;place-items:center;font-size:18px;flex:none;border:2px solid #2b3c66}
+.mhead{display:none}
+/* HERO */
+.hero{position:relative;border-radius:18px;overflow:hidden;border:1px solid #2b3c78;min-height:340px;display:flex;align-items:flex-end;background:radial-gradient(620px 320px at 82% 8%,#7c3aed66,transparent 65%),radial-gradient(520px 300px at 12% 95%,#0ea5e955,transparent 60%),linear-gradient(115deg,#0a1230,#141038 55%,#2a1152);box-shadow:0 24px 60px #0009}
+.hero:before{content:"";position:absolute;inset:0;background-image:radial-gradient(2px 2px at 12% 22%,#fff,transparent),radial-gradient(1.5px 1.5px at 34% 12%,#cfe9ff,transparent),radial-gradient(2px 2px at 58% 30%,#fff,transparent),radial-gradient(1.5px 1.5px at 76% 16%,#ffe9b8,transparent),radial-gradient(2px 2px at 90% 42%,#fff,transparent),radial-gradient(1.5px 1.5px at 46% 48%,#cfe9ff,transparent)}
+.planet{position:absolute;right:9%;top:8%;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle at 32% 30%,#dbeafe,#818cf8 45%,#312e81 78%);box-shadow:0 0 70px #6366f188}
+.planet:after{content:"";position:absolute;left:-38%;right:-38%;top:56%;height:26px;border:5px solid #a5b4fc99;border-top-color:transparent;border-radius:50%;transform:rotate(-14deg)}
+.mount{position:absolute;left:0;right:0;bottom:0;height:46%;background:linear-gradient(180deg,#1e1b4b,#0b0f24);clip-path:polygon(0 100%,0 62%,10% 38%,19% 66%,29% 30%,40% 64%,52% 42%,63% 70%,74% 34%,85% 62%,93% 44%,100% 66%,100% 100%);opacity:.92}
+.hero-img{position:absolute;right:4%;bottom:0;height:96%;max-width:42%;object-fit:contain;object-position:bottom;filter:drop-shadow(0 18px 30px #000c);mask-image:linear-gradient(180deg,#000 82%,transparent)}
+.hero-in{position:relative;z-index:2;padding:30px;max-width:640px}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.badge{background:#0b1226cc;border:1px solid #33477c;color:#e7edff;font-size:12px;font-weight:700;padding:6px 12px;border-radius:999px}
+.badge .st{color:var(--gold)}
+.hero h1{font-size:clamp(30px,4.4vw,50px);line-height:1.08;font-weight:900;letter-spacing:-.5px}
+.hero .sub{color:#c9d5f2;margin:10px 0 4px;font-size:15.5px}
+.hero .meta{color:#e7edff;font-size:14px;margin-bottom:20px}.hero .meta .st{color:var(--gold)}
+.btn{background:linear-gradient(180deg,#5ee0f7,var(--cyan2));border:0;color:#03202e;font-weight:800;border-radius:999px;padding:13px 26px;font-size:15px;box-shadow:0 8px 26px #22b8e655}
+.btn:active{transform:scale(.98)}
+.btn.ghost{background:#141d33;color:#e7edff;border:1px solid #2b3c66;box-shadow:none}
+.btn.gold{background:linear-gradient(180deg,#ffd968,#f0a81e);color:#2a1a00}
+.hero .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.hero .free{font-weight:800;font-size:17px;margin-right:2px}
+/* SECTIONS */
+.sec{margin-top:34px}.sechead{display:flex;align-items:baseline;justify-content:space-between;gap:14px;margin-bottom:15px}
+.sechead h2{font-size:21px;font-weight:800}.sechead button{background:none;border:0;color:var(--cyan);font-weight:700;font-size:14px;white-space:nowrap}
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(196px,1fr);gap:16px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.card{background:linear-gradient(180deg,#111a2e,#0b1222);border:1px solid var(--line);border-radius:16px;overflow:hidden;cursor:pointer;scroll-snap-align:start;transition:.18s;min-width:0}
+.card:hover{transform:translateY(-3px);border-color:#2f6f8f}
+.art{aspect-ratio:4/3;display:grid;place-items:center;font-size:74px;position:relative;overflow:hidden}
+.art:before{content:"";position:absolute;inset:0;background:radial-gradient(240px 130px at 72% 8%,#ffffff38,transparent 65%),radial-gradient(180px 120px at 12% 96%,#00000066,transparent)}
+.art span{position:relative;filter:drop-shadow(0 14px 22px #000b)}
+.card .in{padding:12px 13px 13px}.card h3{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .sub{color:var(--mut);font-size:12.5px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:11px}
+.rate{font-size:13px;color:#dbe4f7}.rate .st{color:var(--gold)}
+.pill{background:#16223d;border:1px solid #2b3c66;color:#cfe6ff;font-weight:700;font-size:12.5px;border-radius:999px;padding:6px 15px}
+.pill:hover{border-color:var(--cyan);color:var(--cyan)}
+/* APPS RAIL */
+.appcard{display:flex;align-items:center;gap:14px;background:linear-gradient(180deg,#111a2e,#0b1222);border:1px solid var(--line);border-radius:16px;padding:16px;cursor:pointer;min-width:0}
+.appcard:hover{border-color:#2f6f8f}
+.ico{width:60px;height:60px;border-radius:16px;display:grid;place-items:center;font-size:30px;flex:none;box-shadow:inset 0 1px 0 #ffffff33,0 10px 22px #0008}
+.appcard h3{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.appcard .sub{color:var(--mut);font-size:12.5px;margin:3px 0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.appcard .in{min-width:0;flex:1}.appcard .row{display:flex;align-items:center;gap:10px}
+/* CATS */
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(138px,1fr));gap:12px}
+.cats button{background:#101828;border:1px solid var(--line);color:#e7edff;border-radius:12px;padding:15px 12px;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;gap:9px}
+.cats button:hover,.cats button.on{border-color:var(--cyan);color:var(--cyan)}
+/* RANK */
+.rankgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.rankgrid>*{min-width:0}
+.panel{background:#0a111f;border:1px solid var(--line);border-radius:16px;padding:8px 18px}
+.panel h3{font-size:16px;padding:14px 0 6px}
+.li{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid #16213c;cursor:pointer;min-width:0}
+.li:last-child{border-bottom:0}.num{font-size:19px;font-weight:800;color:#c9d5f2;width:22px;text-align:center;flex:none}
+.li .ico{width:52px;height:52px;border-radius:13px;font-size:26px}
+.li .in{flex:1;min-width:0}.li b{font-size:14.5px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.li .sub{color:var(--mut);font-size:12.5px;margin-top:2px}
+.obter{background:none;border:1px solid #2f6f8f;color:var(--cyan);font-weight:800;font-size:12.5px;letter-spacing:.4px;border-radius:999px;padding:8px 20px;flex:none}
+.obter:hover{background:#0d2b3d}
+/* PUBLISH */
+.pub{position:relative;overflow:hidden;border-radius:18px;border:1px solid #2b3c78;padding:30px;background:radial-gradient(520px 260px at 88% 10%,#a855f755,transparent 60%),linear-gradient(115deg,#0a1230,#1b1040);display:flex;gap:22px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.pub h2{font-size:25px;margin-bottom:8px}.pub p{color:#c9d5f2;max-width:620px;line-height:1.6}
+footer{color:var(--mut);text-align:center;padding:38px 16px 10px;font-size:13px;line-height:1.7}
+/* BOTTOM NAV */
+.botnav{display:none}
+/* DETAIL */
+.detail{position:fixed;inset:0;background:#060a15;z-index:60;overflow-y:auto;display:none}
+.detail.open{display:block}
+.d-banner{position:relative;min-height:400px;display:flex;align-items:flex-end;overflow:hidden;background:radial-gradient(640px 320px at 82% 6%,#7c3aed66,transparent 65%),linear-gradient(115deg,#0a1230,#1b1040 60%,#2a1152)}
+.d-banner:before{content:"";position:absolute;inset:0;background-image:radial-gradient(2px 2px at 14% 20%,#fff,transparent),radial-gradient(1.5px 1.5px at 40% 12%,#cfe9ff,transparent),radial-gradient(2px 2px at 66% 28%,#fff,transparent),radial-gradient(1.5px 1.5px at 88% 18%,#ffe9b8,transparent)}
+.d-art{position:absolute;right:6%;bottom:4%;font-size:170px;line-height:1;filter:drop-shadow(0 22px 36px #000c)}.d-img{position:absolute;right:4%;bottom:0;height:98%;max-width:46%;object-fit:contain;object-position:bottom;filter:drop-shadow(0 22px 36px #000c);mask-image:linear-gradient(180deg,#000 84%,transparent)}
+.d-tools{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;gap:12px;padding:18px 22px;z-index:3}
+.d-tools .sp{flex:1}
+.d-wrap{max-width:980px;margin:0 auto;padding:0 26px 90px}
+.d-head{display:flex;gap:20px;align-items:center;margin-top:22px;position:relative;z-index:2}
+.d-ico{width:118px;height:118px;border-radius:26px;display:grid;place-items:center;font-size:60px;flex:none;border:2px solid #3fd6f288;box-shadow:0 18px 40px #000c}
+.d-head h1{font-size:clamp(26px,4vw,40px);font-weight:900;line-height:1.1}
+.d-head .dev{color:#c9d5f2;margin-top:6px;font-size:15px}
+.d-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;text-align:center;margin:28px 0 22px}
+.d-stats div+div{border-left:1px solid var(--line)}
+.d-stats b{font-size:19px;display:block}.d-stats span{color:var(--mut);font-size:12.5px}
+.d-stats .st{color:var(--gold)}
+.d-actions{display:flex;gap:14px;flex-wrap:wrap}
+.d-actions .btn{flex:1;min-width:220px;padding:16px;font-size:16.5px;letter-spacing:.3px}
+.d-note{color:var(--mut);text-align:center;font-size:13px;margin-top:12px}
+.d-sec{margin-top:36px}.d-sec h2{font-size:21px;margin-bottom:14px}
+.shots{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(230px,1fr);gap:14px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}
+.shots::-webkit-scrollbar{display:none}
+.shot{aspect-ratio:16/10;border-radius:14px;border:1px solid var(--line);display:grid;place-items:center;font-size:64px;position:relative;overflow:hidden}
+.shot small{position:absolute;left:12px;bottom:10px;font-size:12.5px;font-weight:700;background:#0b1226cc;padding:5px 10px;border-radius:999px}
+.about{color:#c9d5f2;line-height:1.7;font-size:15.5px;max-width:760px}
+.tags{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+.tags span{border:1px solid #2b3c66;background:#101828;color:#dbe4f7;font-size:13px;font-weight:600;padding:8px 15px;border-radius:999px}
+.event{display:flex;gap:16px;align-items:center;background:linear-gradient(180deg,#111a2e,#0b1222);border:1px solid var(--line);border-radius:16px;padding:18px}
+.event .ico{width:66px;height:66px}
+.event p{color:var(--mut);margin-top:4px;font-size:14px;line-height:1.55}
+.rev{display:grid;grid-template-columns:150px 1fr;gap:26px;align-items:center}
+.rev .big{font-size:56px;font-weight:900}.rev .of{color:var(--mut)}
+.stars{display:flex;gap:4px;margin:8px 0}
+.stars button{background:none;border:0;font-size:32px;color:#3a4a73;line-height:1;padding:2px}
+.stars button.on{color:var(--gold)}
+.d-sticky{position:sticky;bottom:0;background:rgba(8,12,24,.94);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:14px 26px;display:flex;gap:18px;align-items:center;justify-content:center}
+.d-sticky .btn{flex:0 1 380px;padding:15px}
+/* MODALS */
+.modal{position:fixed;inset:0;background:#02040ad9;z-index:70;display:none;overflow-y:auto;padding:20px 14px}
+.modal.open{display:block}
+.sheet{max-width:780px;margin:auto;background:#0b1222;border:1px solid #2b3c78;border-radius:22px;padding:26px}
+.sheet h2{font-size:24px;margin:14px 0 6px}.sheet .meta{color:var(--mut);line-height:1.6}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+label{font-weight:700;font-size:14px;display:block;margin-top:12px}
+.sheet input,.sheet select,.sheet textarea{width:100%;background:#0f1830;border:1px solid #2a3a66;color:#fff;border-radius:12px;padding:12px;margin-top:6px;outline:0}
+.toast{position:fixed;bottom:96px;left:50%;transform:translateX(-50%);background:#0d2b3d;border:1px solid var(--cyan);color:#e0f7ff;padding:13px 22px;border-radius:999px;display:none;z-index:99;font-weight:700;max-width:92vw;text-align:center}
+/* TABLET */
+@media(max-width:1080px){.app{grid-template-columns:196px minmax(0,1fr)}.topbar nav{display:none}.rail{grid-auto-columns:minmax(180px,42%)}.logo{font-size:17px;white-space:nowrap}.hero-in{max-width:60%}.hero h1{font-size:clamp(28px,4.6vw,40px)}}
+/* MOBILE = referência 1 */
+@media(max-width:760px){
+.app{display:block}.side{display:none}.main{padding:0 18px 118px}
+.topbar{display:none}
+.mhead{display:block;position:sticky;top:0;z-index:30;background:rgba(6,10,21,.94);backdrop-filter:blur(14px);padding:16px 0 0}
+.mhead .row1{display:flex;align-items:center;gap:12px}
+.mhead .logo{padding:0;font-size:23px;margin-right:auto}
+.mhead .search{margin:16px 0 4px;flex:none;padding:13px 18px}
+.tabs{display:flex;gap:26px;overflow-x:auto;padding:14px 2px 0;scrollbar-width:none;border-bottom:1px solid #16213c}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{background:none;border:0;color:#aebadd;font-weight:700;font-size:15.5px;padding:0 2px 12px;white-space:nowrap;border-bottom:3px solid transparent}
+.tabs button.on{color:var(--cyan);border-bottom-color:var(--cyan)}
+.hero{min-height:300px;margin-top:20px}.hero-in{padding:20px;max-width:100%}.hero .sub,.hero .meta{max-width:62%}.hero-img{height:72%;max-width:46%;right:0;opacity:.92}.planet{width:96px;height:96px}
+.sechead h2{font-size:20px}
+.rail{grid-auto-columns:minmax(148px,43%)}
+.art{font-size:58px}
+.rankgrid{grid-template-columns:minmax(0,1fr)}.panel{padding:8px 14px}.obter{padding:8px 14px}
+.rev{grid-template-columns:1fr;gap:8px}
+.formgrid{grid-template-columns:1fr}
+.d-banner{min-height:330px}.d-art{font-size:118px}.d-img{height:82%;max-width:58%}
+.d-wrap{padding:0 18px 80px}.d-head{gap:15px;margin-top:18px}
+.d-ico{width:92px;height:92px;font-size:47px;border-radius:22px}
+.d-stats b{font-size:16px}
+.botnav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:50;background:rgba(13,20,38,.96);backdrop-filter:blur(16px);border:1px solid #243354;border-radius:26px;padding:10px 6px 8px;box-shadow:0 18px 44px #000c}
+.botnav button{background:none;border:0;color:#93a3c4;font-size:11.5px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:4px;padding:4px 0}
+.botnav button i{font-style:normal;font-size:21px;line-height:1}
+.botnav button.on{color:var(--cyan)}
+}
+@media(min-width:1800px){.main{padding:0 56px 80px}.hero{min-height:420px}.rail{grid-auto-columns:minmax(230px,1fr)}}
+
+/* MINIMALISTA 24/12 */
+.d-banner{background:#0a0a0c!important}.art,.ico,.shot{filter:saturate(.55)}
+:root{--cyan:#e8e8e8;--cyan2:#d4d4d4;--violet:#888;--gold:#c9a86a;--card:transparent;--line:#1c1c1e;--mut:#8e8e93}
+body{background:#050505;color:#f5f5f7;font-weight:400;letter-spacing:-.01em}
+.side{background:#050505;border-right:1px solid #161618;padding:28px 18px}
+.logo{font-weight:600;font-size:18px;letter-spacing:.18em}.logo .tri{background:none;border:1px solid #333;color:#fff;width:26px;height:26px;font-size:11px;border-radius:50%}
+.logo b{background:none;-webkit-background-clip:initial;color:#f5f5f7}
+.side a,.side button{font-weight:400;color:#a1a1a6;padding:9px 10px}.side a:hover,.side button:hover{background:#111}.side .on{background:none;border-color:transparent;color:#fff}
+.main{padding:0 40px 80px;max-width:1280px;margin:0 auto;width:100%}
+.topbar{background:rgba(5,5,5,.9);padding:22px 0 18px;gap:32px}.topbar nav{font-weight:400;color:#a1a1a6;gap:28px}.topbar nav button{font-weight:400}.topbar nav button:hover{color:#fff}
+.search{background:#111;border:1px solid #222;padding:9px 16px}.iconbtn,.avatar{display:none}
+.hero{min-height:300px;border:1px solid #1c1c1e;border-radius:20px;background:#0a0a0c}
+.hero:before,.planet,.mount,.badges{display:none}
+.hero-img{opacity:.9;filter:none}
+.hero-in{padding:36px}.hero h1{font-weight:600;font-size:clamp(28px,3.6vw,42px);letter-spacing:-.02em}
+.hero .sub{color:#a1a1a6;font-size:14px;text-transform:uppercase;letter-spacing:.14em}
+.hero .meta{color:#8e8e93;font-size:13.5px}
+.btn{background:#f5f5f7;color:#000;font-weight:600;box-shadow:none;padding:12px 24px}
+.btn.ghost{background:transparent;color:#f5f5f7;border:1px solid #333}.btn.gold{background:#f5f5f7;color:#000}
+.sec{margin-top:52px}.sechead{margin-bottom:20px}.sechead h2{font-size:19px;font-weight:600;letter-spacing:-.01em}
+.sechead button{color:#8e8e93;font-weight:400}
+.rail{gap:20px}.card,.appcard{background:transparent;border:1px solid #1c1c1e;border-radius:16px}
+.card:hover,.appcard:hover{transform:none;border-color:#333}
+.art{font-size:52px}.art:before{display:none}.art span{filter:none}
+.card .in{padding:14px}.card h3,.appcard h3{font-weight:500;font-size:14.5px}
+.pill,.obter{background:transparent;border:1px solid #333;color:#f5f5f7;font-weight:500}
+.ico{box-shadow:none;border-radius:14px}
+#catsSec{display:none}
+.rankgrid{grid-template-columns:1fr}.rankgrid .panel:last-child{display:none}
+.panel{background:transparent;border:1px solid #1c1c1e;border-radius:16px;padding:6px 20px}
+.li{border-bottom:1px solid #161618;padding:14px 0}.num{font-weight:400;color:#8e8e93}
+.pub{background:#0a0a0c;border:1px solid #1c1c1e;border-radius:20px;padding:36px}
+.pub h2{font-weight:600;font-size:22px}.pub p{color:#a1a1a6}
+footer{color:#636366;padding:52px 16px 10px}
+.detail{background:#050505}.d-banner{min-height:320px;background:#0a0a0c;border-bottom:1px solid #161618}
+.d-banner:before{display:none}.d-art{font-size:120px;filter:none}.d-img{filter:none}
+.d-head h1{font-weight:600}.d-ico{border:1px solid #333;box-shadow:none}
+.d-sec{margin-top:44px}.d-sec h2{font-size:19px;font-weight:600}
+.shot{border:1px solid #1c1c1e}.shot small{background:#111}
+.about{color:#a1a1a6}.tags span{background:transparent;border:1px solid #262628;color:#a1a1a6;font-weight:400}
+.event{display:none}.rev .big{font-weight:600}
+.d-sticky{background:rgba(5,5,5,.92);border-top:1px solid #161618}
+.sheet{background:#0a0a0c;border:1px solid #262628;border-radius:20px}
+.sheet input,.sheet select,.sheet textarea{background:#111;border:1px solid #262628}
+.toast{background:#111;border:1px solid #333;color:#fff}
+@media(max-width:760px){.main{padding:0 20px 110px}.mhead{background:rgba(5,5,5,.94);padding-top:20px}
+.mhead .logo{font-size:17px}.tabs{border-bottom:1px solid #161618;gap:24px}
+.tabs button{color:#8e8e93;font-weight:500;font-size:14.5px}.tabs button.on{color:#fff;border-bottom-color:#fff}
+.hero{min-height:260px;margin-top:24px}.hero-in{padding:24px}
+.sec{margin-top:40px}
+.botnav{background:rgba(10,10,12,.96);border:1px solid #222;border-radius:999px;box-shadow:none}
+.botnav button{color:#8e8e93;font-weight:500}.botnav button.on{color:#fff}}
+
+/* INSTALADOS + CONTA premium minimalista */
+.installbox{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+.opt{border:1px solid #262628;border-radius:18px;padding:22px;text-align:left;background:#0a0a0c;color:#f5f5f7;width:100%}
+.opt.rec{border-color:#f5f5f7;background:#111}
+.opt .tag{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#c9a86a;font-weight:700}
+.opt h3{font-size:18px;font-weight:600;margin:8px 0 6px}.opt p{color:#a1a1a6;font-size:13.5px;line-height:1.6}
+.opt .go{margin-top:16px;display:inline-block;background:#f5f5f7;color:#000;font-weight:600;border-radius:999px;padding:10px 20px;font-size:14px}
+.opt:not(.rec) .go{background:transparent;color:#f5f5f7;border:1px solid #333}
+.mygrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-top:22px}
+.mygrid .appcard{flex-direction:column;align-items:flex-start;gap:12px}
+.mygrid .row{width:100%;display:flex;gap:8px}.mygrid .row .pill{flex:1;text-align:center}
+.empty{border:1px dashed #262628;border-radius:18px;padding:44px 24px;text-align:center;color:#8e8e93;margin-top:22px;line-height:1.7}
+.page{display:none}.page.on{display:block}
+.hist li{list-style:none;display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid #161618;color:#d6d6da;font-size:14px}
+.hist span{color:#8e8e93;font-size:12.5px;white-space:nowrap}
+.prof{display:flex;gap:16px;align-items:center}.prof .avatar2{width:64px;height:64px;border-radius:50%;background:#1c1c1e;border:1px solid #333;display:grid;place-items:center;font-size:28px;flex:none}
+.prog{height:6px;background:#1c1c1e;border-radius:99px;overflow:hidden;margin-top:8px}.prog i{display:block;height:100%;background:#c9a86a}
+@media(max-width:760px){.installbox{grid-template-columns:1fr}.mygrid{grid-template-columns:1fr 1fr;gap:12px}.mygrid .row{flex-wrap:wrap}.mygrid .row .pill{flex:1 1 42%;padding:7px 4px;font-size:12px}}
+
+/* POLIMENTO PREMIUM 24/12 — alinhamento e hierarquia */
+:root{--gold:#c9a86a;--line2:#232326;--mut2:#a1a1a6}
+body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2,h3{letter-spacing:-.02em}
+button{transition:border-color .18s,background .18s,color .18s}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+/* topo e busca */
+.search{align-items:center}.search input{line-height:1.4}
+.search input::placeholder{color:#6e6e73}
+.logo{white-space:nowrap}
+/* hero: texto nunca briga com a arte */
+.hero-in{max-width:58%;display:flex;flex-direction:column;align-items:flex-start}
+.hero .sub{white-space:nowrap;margin:0 0 10px;color:var(--gold)}
+.hero h1{max-width:16ch;text-wrap:balance}
+.hero .meta{margin:12px 0 22px;white-space:nowrap}
+.hero .row{align-items:center;gap:12px}
+.hero .free{line-height:1}
+.hero-img{max-width:38%}
+/* secoes */
+.sechead{align-items:center}.sechead h2{line-height:1.25}
+.sechead button{padding:6px 2px}
+/* cards: nome inteiro em ate 2 linhas, sem corte seco */
+.card h3,.appcard h3,.li b{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.35;min-height:2.7em}
+.card .sub,.appcard .sub,.li .sub{white-space:normal;line-height:1.45}
+.card .row{margin-top:12px}
+.rate{white-space:nowrap}
+.pill,.obter{line-height:1;white-space:nowrap;text-align:center}
+.appcard{align-items:center}
+.appcard .row{justify-content:space-between}
+/* ranking */
+.li{align-items:center}.li .sub{margin-top:3px}
+.panel{padding:10px 22px 14px}
+/* blocos publicar/instalar */
+.pub{align-items:center}.pub h2{line-height:1.3}.pub .btn{white-space:nowrap;flex:none}
+/* detalhe */
+.d-head{align-items:center}.d-head h1{text-wrap:balance;line-height:1.15}
+.d-stats>div{display:flex;flex-direction:column;gap:4px;align-items:center;justify-content:center}
+.d-sec p,.about{line-height:1.75}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.installbox{align-items:stretch}.opt{display:flex;flex-direction:column;height:100%}
+.opt .go{margin-top:auto;align-self:flex-start}
+.opt p{margin-bottom:18px}
+/* meus apps */
+.mygrid .appcard{height:100%}
+.mygrid h3{min-height:2.7em}
+.mygrid .sub{min-height:2.9em}
+.mygrid .prog{width:100%}
+.mygrid .row{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+.mygrid .row .pill{width:100%;padding:9px 6px}
+.mygrid .row .pill:last-child:nth-child(3){grid-column:1/-1}
+.hist li{align-items:baseline}
+.hist li b{font-weight:500}
+/* formularios e folhas */
+.sheet h2{line-height:1.3;margin:18px 0 8px}
+.sheet .meta{line-height:1.6}
+.sheet label{display:block;margin:16px 0 7px;font-size:13px;color:var(--mut2);letter-spacing:.02em}
+.sheet input,.sheet select,.sheet textarea{width:100%;padding:13px 14px;border-radius:12px;color:#f5f5f7;line-height:1.45}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.prof{align-items:center}.prof h3{line-height:1.3}.prof p{color:var(--mut2);line-height:1.55;margin-top:4px}
+footer{line-height:1.8}
+@media(max-width:760px){
+ .main{padding:0 18px 112px}
+ .mhead .row1{display:flex;align-items:center;justify-content:space-between}
+ .tabs{display:flex;gap:26px;overflow-x:auto;scrollbar-width:none;padding:0 2px}
+ .tabs::-webkit-scrollbar{display:none}
+ .tabs button{flex:none;white-space:nowrap;padding:12px 0 10px}
+ .hero{min-height:300px}
+ .hero-in{max-width:100%;padding:26px 22px}
+ .hero-img{max-width:46%;opacity:.55}
+ .hero h1{font-size:31px;max-width:9ch}
+ .hero .row{display:grid;grid-template-columns:auto 1fr;width:100%;max-width:320px}
+ .hero .row .btn.ghost{grid-column:1/-1;text-align:center}
+ .rail{grid-auto-columns:46%;gap:14px;margin:0 -18px;padding:0 18px 8px}
+ #apps{grid-auto-columns:82%!important}
+ .card .in{padding:13px}
+ .panel{padding:8px 16px 12px}
+ .li{gap:12px}.obter{padding:8px 14px}
+ .pub{padding:28px 24px}.pub .btn{width:100%;text-align:center}
+ .mygrid{grid-template-columns:1fr 1fr;gap:12px}
+ .mygrid .appcard{padding:16px 14px}
+ .mygrid h3{font-size:14px}
+ .formgrid{grid-template-columns:1fr}
+ .d-wrap{padding:0 18px 100px}
+ .d-head{gap:16px}.d-ico{width:84px;height:84px;font-size:42px;border-radius:20px}
+ .d-stats{grid-template-columns:repeat(4,1fr);gap:6px;font-size:12.5px}
+ .botnav{left:12px;right:12px}
+ .botnav button{white-space:nowrap}
+}
+@media(min-width:761px) and (max-width:1100px){
+ .main{padding:0 28px 80px}.hero-in{max-width:62%}
+ .topbar nav{gap:18px}
+}
+.sheet .prof{margin-top:20px}.prof h2{margin:0!important}
+.chapters{display:grid;gap:10px}.chapter{display:flex;align-items:center;gap:14px;text-align:left;width:100%;padding:16px 18px;border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--txt);cursor:pointer}.chapter b{display:block;font-size:15px}.chapter span{display:block;color:var(--mut);font-size:13px;margin-top:3px}.chapter .play{margin-left:auto;color:#d8b45a;font-size:20px}.dl{position:fixed;inset:0;z-index:99;display:none;align-items:center;justify-content:center;background:rgba(3,3,5,.88);backdrop-filter:blur(14px);padding:24px}.dl.open{display:flex}.dl-card{width:min(380px,100%);text-align:center;padding:38px 30px;border:1px solid #ffffff1f;border-radius:28px;background:linear-gradient(165deg,#17171c,#0a0a0d);box-shadow:0 30px 80px #000c}.dl-ico{width:92px;height:92px;margin:0 auto 22px;border-radius:26px;display:grid;place-items:center;font-size:44px;position:relative;overflow:hidden}.dl-ico:after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,#ffffff33 50%,transparent 70%);animation:shine 1.4s infinite}@keyframes shine{from{transform:translateX(-100%)}to{transform:translateX(100%)}}.dl-card h2{font-size:21px;margin:0 0 6px}.dl-stage{color:#d8b45a;font-size:13px;letter-spacing:.14em;text-transform:uppercase}.dl-bar{height:8px;border-radius:99px;background:#ffffff17;margin:26px 0 12px;overflow:hidden}.dl-bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#d8b45a,#fff2c9);transition:width .18s ease}.dl-pct{font-size:30px;font-weight:300}.dl-sub{color:var(--mut);font-size:13px;margin-top:6px}</style></head><body>
+<div class="app">
+<aside class="side">
+<div class="logo"><span class="tri">▶</span><b>PLAY VERSE</b></div>
+<button class="on" onclick="setFilter('Para Você')">⌂ Início</button>
+<button onclick="go('rank')">⇩ Mais Baixados</button>
+<button onclick="go('gamesSec')">✦ Novidades</button>
+<button onclick="go('heroSec')">♛ Escolha dos Editores</button>
+<button onclick="go('catsSec')">▦ Categorias</button>
+<button onclick="showPage('mine')">▤ Meus Apps</button>
+<button onclick="openAccount()">◉ Minha Conta</button>
+<button onclick="installStore()">⇩ Instalar a Play Verse</button>
+<button onclick="openPublish()">⬆ Publicar meu app</button>
+<button onclick="openAdmin()">⚙ Desenvolvedor / ADM</button>
+<div class="sp"></div>
+<div class="foot">PVSR PLAY<br>BY PVSR HOLDING TECH<br>Feito por Pedro Reis</div>
+</aside>
+<main class="main">
+<header class="topbar">
+<nav><button onclick="setFilter('Jogos')">Jogos</button><button onclick="setFilter('Aplicativos')">Aplicativos</button><button onclick="setFilter('Jogos')">Arcade</button><button onclick="setFilter('Livros')">Livros</button><button onclick="openPublish()">Desenvolvedores</button></nav>
+<label class="search">⌕<input id="q" placeholder="Buscar jogos, aplicativos, estúdios..."></label>
+<button class="iconbtn" onclick="toast('Sem notificações novas.')" aria-label="Notificações">🔔</button>
+<div class="avatar">👤</div>
+</header>
+<header class="mhead">
+<div class="row1"><div class="logo"><span class="tri">▶</span><b>PLAY VERSE</b></div>
+<button class="iconbtn" onclick="toast('Sem notificações novas.')" aria-label="Notificações">🔔</button><div class="avatar">👤</div></div>
+<label class="search">⌕<input id="qm" placeholder="Buscar apps, jogos e mais..."></label>
+<nav class="tabs" id="tabs"></nav>
+</header>
+
+<div class="page on" id="pageStore">
+<section class="sec" id="heroSec" style="margin-top:22px">
+<div class="sechead"><h2>Destaque da Semana</h2></div>
+<div class="hero"><div class="planet"></div><div class="mount"></div><img class="hero-img" src="icon-512.png" alt="Andras — ars'goetia Fase 6">
+<div class="hero-in">
+<div class="badges"><span class="badge"><span class="st">★</span> Novo na Play Verse</span><span class="badge">♛ Escolha dos Editores</span></div>
+<p class="sub">Aventura sombria</p>
+<h1>ars'goetia: Reino das sombras</h1>
+<p class="meta">Jogos • Ação • Jogo completo</p>
+<div class="row"><span class="free">Grátis</span><button class="btn" onclick="openInstall('goetia')">INSTALAR</button><button class="btn ghost" onclick="openApp('goetia')">Ver detalhes</button></div>
+</div></div>
+</section>
+
+<section class="sec" id="gamesSec"><div class="sechead"><h2>Jogos em Alta</h2><button onclick="setFilter('Jogos')">Ver tudo</button></div>
+<div class="rail" id="games"></div></section>
+
+<section class="sec"><div class="sechead"><h2>Apps Recomendados para Você</h2><button onclick="setFilter('Aplicativos')">Ver tudo</button></div>
+<div class="rail" id="apps" style="grid-auto-columns:minmax(280px,1fr)"></div></section>
+
+<section class="sec" id="catsSec"><div class="sechead"><h2>Categorias Populares</h2></div><div class="cats" id="cats"></div></section>
+
+<section class="sec" id="rank"><div class="sechead"><h2>Mais Baixados (Top Grátis)</h2><button onclick="setFilter('Para Você')">Ver tudo</button></div>
+<div class="rankgrid"><div class="panel"><h3>Top Grátis</h3><div id="listFree"></div></div>
+<div class="panel"><h3>Top Pagos &amp; Mais Vendidos</h3><div id="listPaid"></div></div></div></section>
+
+<section class="sec"><div class="pub"><div><h2>Instale a Play Verse no celular</h2>
+<p>Tenha a loja como aplicativo na tela inicial: abre em tela cheia, rápido, sem passar pelo navegador.</p></div>
+<button class="btn" onclick="installStore()">Instalar a Play Verse</button></div></section>
+<section class="sec"><div class="pub"><div><h2>Publique na Play Verse</h2>
+<p>Qualquer pessoa pode publicar jogo ou aplicativo. Envie nome, categoria, descrição, capa e link de download. Seu app entra para <b>aprovação do ADM</b> antes de aparecer na loja — segurança para quem baixa.</p></div>
+<button class="btn gold" onclick="openPublish()">Começar a publicar</button></div></section>
+
+</div>
+<div class="page" id="pageMine">
+<section class="sec" style="margin-top:28px"><div class="sechead"><h2>Meus Apps</h2><button onclick="showPage('store')">Voltar à loja</button></div>
+<p style="color:#8e8e93;line-height:1.6" id="mineSub">Instalados na sua Play Verse, prontos pra uso.</p>
+<div class="mygrid" id="myGrid"></div><div id="myEmpty"></div></section>
+<section class="sec"><div class="sechead"><h2>Favoritos</h2></div><div class="mygrid" id="favGrid"></div></section>
+<section class="sec"><div class="sechead"><h2>Histórico</h2><button onclick="clearHist()">Limpar</button></div><ul class="hist" id="histList"></ul></section>
+</div>
+<footer>Play Verse • PVSR PLAY BY PVSR HOLDING TECH • Feito por Pedro Reis<br>Apps da comunidade passam por aprovação antes de aparecer na loja.</footer>
+</main></div>
+
+<nav class="botnav" id="botnav">
+<button class="on" data-f="Para Você" onclick="showPage('store');setFilter('Para Você')"><i>✦</i>Destaques</button>
+<button data-f="Jogos" onclick="setFilter('Jogos')"><i>🎮</i>Jogos</button>
+<button data-f="Aplicativos" onclick="setFilter('Aplicativos')"><i>▦</i>Apps</button>
+<button onclick="showPage('mine')"><i>▤</i>Meus Apps</button>
+<button onclick="document.getElementById('qm').focus();scrollTo({top:0,behavior:'smooth'})"><i>⌕</i>Buscar</button>
+</nav>
+
+<div class="detail" id="detail"></div>
+
+<div class="modal" id="publish"><div class="sheet"><button class="btn ghost" style="padding:9px 18px" onclick="closeM('publish')">← Voltar</button>
+<h2>Publicar app / jogo</h2><p class="meta">Cadastro rápido do desenvolvedor + envio para aprovação do ADM.</p>
+<form id="pubForm"><div class="formgrid">
+<div><label>Seu nome / estúdio*</label><input required id="pDev" placeholder="Ex.: Maria Games"></div>
+<div><label>E-mail*</label><input required type="email" id="pEmail"></div>
+<div><label>Nome do app/jogo*</label><input required id="pName"></div>
+<div><label>Categoria*</label><select id="pCat"><option>Jogos</option><option>Aplicativos</option><option>Livros</option><option>Música</option><option>Ferramentas</option><option>Educação</option></select></div>
+<div><label>Preço</label><select id="pPrice"><option>Grátis</option><option>Pago</option></select></div>
+<div><label>Emoji/ícone</label><input id="pIcon" value="🎮" maxlength="4"></div></div>
+<label>Descrição*</label><textarea required id="pDesc" rows="3"></textarea>
+<label>Link para abrir / baixar (https)*</label><input required type="url" id="pUrl" placeholder="https://...">
+<label>Capa (imagem, opcional)</label><input type="file" accept="image/*" id="pCover">
+<button class="btn" style="width:100%;margin-top:18px">Enviar para aprovação</button></form></div></div>
+
+<div class="modal" id="admin"><div class="sheet"><button class="btn ghost" style="padding:9px 18px" onclick="closeM('admin')">← Voltar</button>
+<h2>Painel do Desenvolvedor / ADM</h2><p class="meta">Envios aguardando aprovação neste aparelho (versão de teste). Aprovados entram no catálogo na hora.</p>
+<div id="pending"></div><h3 style="margin-top:22px">Meus envios</h3><div id="mine"></div></div></div>
+
+<div class="modal" id="installModal"><div class="sheet"><button class="btn ghost" style="padding:9px 18px" onclick="closeM('installModal')">← Voltar</button>
+<div id="installBody"></div></div></div>
+<div class="modal" id="account"><div class="sheet"><button class="btn ghost" style="padding:9px 18px" onclick="closeM('account')">← Voltar</button>
+<div id="accountBody"></div></div></div>
+<div class="toast" id="toast"></div><div class="dl" id="dl"><div class="dl-card"><div class="dl-ico" id="dlIco"></div><div class="dl-stage" id="dlStage">Baixando</div><h2 id="dlName"></h2><div class="dl-bar"><i id="dlFill"></i></div><div class="dl-pct" id="dlPct">0%</div><div class="dl-sub" id="dlSub">Preparando seu jogo completo…</div></div></div>
+
+<script>window.PV_SUPABASE={url:'',anonKey:''};</script>
+<script src="playverse-supabase.js"></script>
+<script>
+const CATALOG=[
+{id:'goetia',n:"ars'goetia Reino das sombras",sub:'Jogo completo • Ação e aventura',c:'Jogos',i:'😈',g:'linear-gradient(140deg,#4c1d95,#991b1b 70%)',d:'O jogo completo do Reino das sombras: fases, daemons, portais, moedas e chefões, jogável direto no celular.',u:'https://projetos-3d-nu.vercel.app/goetia-godot-v5-4-test/',contents:[['Fases 1 a 3 — Reino das sombras','Comece aqui: o início completo do jogo','https://projetos-3d-nu.vercel.app/goetia-godot-v5-4-test/'],['Fase 4 — Santuário do Eclipse','Continuação do jogo completo','https://pedro-alice.vercel.app/goetia-fase4/?stage=4'],['Fase 5 extra','Selos do portal: Lua, Eclipse e Sol','https://pedro-alice.vercel.app/goetia-fase5/'],['Fase 6 extra — O Covil de Andras','Andras, cultista, ave demônio e moedas','https://pedro-alice.vercel.app/goetia-fase6-neon/']],pwa:'instalar/goetia/',dev:'Pedro Reis',tags:['Ação','Aventura','Sombrio'],cover:'cover-1.webp'},
+{id:'cartografo',n:'O Cartógrafo do Nevoeiro',sub:'Jogo completo • Exploração',c:'Jogos',i:'🗺️',g:'linear-gradient(140deg,#0f172a,#0e7490 80%)',d:'Jogo completo de exploração: mapeie o nevoeiro e o Arquivo Infinito.',u:'https://o-cartografo-do-nevoeiro.vercel.app/',pwa:'instalar/cartografo/',dev:'Pedro Reis',tags:['Exploração','Mistério'],contents:[['Fases 1 a 3','Arquipélago, lanterna e símbolos','https://o-cartografo-do-nevoeiro.vercel.app/'],['Fase 4 — O Arquivo Infinito','Continuação dentro do mesmo jogo completo','https://o-cartografo-do-nevoeiro.vercel.app/']]},
+{id:'ritual',n:'O Ritual',sub:'Jogo completo • Aventura',c:'Jogos',i:'🧙',g:'linear-gradient(140deg,#2e1065,#0f766e 85%)',d:'Bruxinho, sala ritual e Caverna de Cristais com portal de ida e volta, proporcional em celular, tablet, PC e TV.',u:'https://aistudio.google.com/apps/16aa849b-9982-4cd5-8b71-9eb32299904c',pwa:'instalar/ritual/',dev:'Pedro Reis',tags:['Aventura','Magia'],contents:[['Sala do Ritual + Caverna de Cristais','Jogo principal completo, portal ida e volta','https://aistudio.google.com/apps/16aa849b-9982-4cd5-8b71-9eb32299904c'],['Fase 2 — Ruínas Subterrâneas','Mundo extra pela porta portal','https://aistudio.google.com/apps/819a37f1-d147-4b4b-9923-cdcc8f646167']]},
+{id:'atlas',n:'PVSR PLAY — Apresentação',sub:'Jogos e personagens',c:'Jogos',i:'🕹️',g:'linear-gradient(140deg,#111827,#0369a1 85%)',d:'Jogos, projetos, atlas e personagens animados da PVSR PLAY BY PVSR HOLDING TECH.',u:'https://pvsr-play-atlas.vercel.app/',pwa:'instalar/atlas/',dev:'PVSR HOLDING TECH',tags:['Arcade','Atlas'],cover:'cover-2.webp'},
+{id:'astroflow',n:'Arcanum Astroflow',sub:'Numerologia e astrologia',c:'Aplicativos',i:'🌙',g:'linear-gradient(140deg,#312e81,#c2410c 90%)',d:'Numerologia, astrologia, Cosmos 3D e lua 3D. Ferramentas completas no plano de R$ 13,90 ou gift card; grátis com prévia.',u:'https://arcanum-astroflow-jornal.vercel.app/',pwa:'instalar/astroflow/',dev:'Arcanum Academy',price:'Grátis + plano',tags:['Astrologia','Numerologia']},
+{id:'jornal',n:'Arcanum Jornal',sub:'Magia e esoterismo',c:'Aplicativos',i:'📰',g:'linear-gradient(140deg,#111827,#991b1b 85%)',d:'Edições novas 2x ao dia sobre magia e esoterismo, com Área de Estudo.',u:'https://arcanum-jornal.vercel.app/',pwa:'instalar/jornal/',dev:'Arcanum Academy',tags:['Jornal','Esoterismo']},
+{id:'music',n:'PVSR Music',sub:'Música na web e no celular',c:'Música',i:'🎵',g:'linear-gradient(140deg,#020617,#7c3aed 85%)',d:'Música no celular e na web, no fundo preto espacial aprovado.',u:'https://pvsr-music-web.vercel.app',pwa:'instalar/music/',dev:'PVSR HOLDING TECH',tags:['Música']},
+{id:'logistica',n:'PVSR Logística',sub:'Rastreio e fretes',c:'Ferramentas',i:'📦',g:'linear-gradient(140deg,#082f49,#15803d 90%)',d:'Rastreio de encomendas e cálculo de fretes no próprio site.',u:'https://pvsr-logistica.vercel.app',pwa:'instalar/logistica/',dev:'PVSR HOLDING TECH',tags:['Rastreio','Frete']},
+{id:'academy',n:'Arcanum Academy',sub:'Cursos e e-books',c:'Educação',i:'🎓',g:'linear-gradient(140deg,#3730a3,#b45309 90%)',d:'Cursos, e-books e Sala de Leitura da Arcanum Academy.',u:'https://arcanumacadamy.sbs/',pwa:'instalar/academy/',dev:'Arcanum Academy',tags:['Cursos','E-books']},
+{id:'pagetuner',n:'Arcanum SBS',sub:'Biblioteca 3D e Retrospectiva',c:'Livros',i:'📚',g:'linear-gradient(140deg,#111827,#a16207 90%)',d:'Livros-objeto 3D, estante, Mundo 3D, Retrospectiva de leitura e Natal com neve.',u:'https://arcanum-sbs.lovable.app',pwa:'instalar/pagetuner/',dev:'Arcanum Academy',tags:['Livros 3D','Leitura']},
+{id:'bune',n:'Ritual de Riqueza — Bune',sub:'Livro premium interativo',c:'Livros',i:'💰',g:'linear-gradient(140deg,#111827,#ca8a04 90%)',d:'Livro premium com sigilo, enn, diagrama e sala 3D do altar.',u:'https://ritual-de-riqueza-bune.vercel.app/',pwa:'instalar/bune/',dev:'Pedro Reis',price:'Pago',tags:['Goetia','Ritual']},
+{id:'sitri',n:'Ritual de Sitri',sub:'Magnetismo • Livro premium',c:'Livros',i:'✨',g:'linear-gradient(140deg,#4a044e,#be185d 90%)',d:'Livro premium interativo com sigilo, enn e passo a passo completo.',u:'https://ritual-de-sitri-magnetismo.vercel.app/',pwa:'instalar/sitri/',dev:'Pedro Reis',price:'Pago',tags:['Goetia','Ritual']},
+{id:'painel',n:'Painel de Vendas PVSR',sub:'Catálogo oficial',c:'Ferramentas',i:'🛒',g:'linear-gradient(140deg,#020617,#2563eb 90%)',d:'Catálogo oficial de projetos e serviços da PVSR HOLDING TECH.',u:'https://painel-vendas-pvsr.vercel.app',pwa:'instalar/painel/',dev:'PVSR HOLDING TECH',tags:['Loja','Serviços']},
+];
+let filter='Para Você',query='';
+const $=id=>document.getElementById(id);
+const approved=()=>JSON.parse(localStorage.getItem('pvsrApproved')||'[]');
+const pendingL=()=>JSON.parse(localStorage.getItem('pvsrPending')||'[]');
+let remoteApproved=[];
+const all=()=>window.PVBackend?PVBackend.mergeCatalog(CATALOG,remoteApproved,approved()):[...CATALOG,...approved()];
+const ratings=()=>JSON.parse(localStorage.getItem('pvsrRatings')||'{}');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function toast(t){const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(()=>e.style.display='none',3200)}
+function go(id){$(id).scrollIntoView({behavior:'smooth'})}
+function rateTxt(a){const r=ratings()[a.id];return r?`<span class="st">★</span> ${r}.0 <span style="color:var(--mut)">(sua nota)</span>`:'<span style="color:var(--mut)">Novo na loja</span>'}
+function card(a){return `<article class="card" onclick="openApp('${a.id}')">
+<div class="art" style="background:${a.cover?'url('+a.cover+') center/cover':a.g}"><span>${a.cover?'':a.i}</span></div>
+<div class="in"><h3>${esc(a.n)}</h3><div class="sub">${esc(a.sub||a.c)}</div>
+<div class="row"><span class="rate">${rateTxt(a)}</span><button class="pill" onclick="event.stopPropagation();openInstall('${a.id}')">Instalar</button></div></div></article>`}
+function appCard(a){return `<article class="appcard" onclick="openApp('${a.id}')">
+<div class="ico" style="background:${a.g}">${a.i}</div>
+<div class="in"><h3>${esc(a.n)}</h3><div class="sub">${esc(a.sub||a.c)}</div>
+<div class="row"><span class="rate">${rateTxt(a)}</span><button class="pill" onclick="event.stopPropagation();openInstall('${a.id}')">Instalar</button></div></div></article>`}
+function rankLi(a,i,btn){return `<div class="li" onclick="openApp('${a.id}')"><span class="num">${i+1}</span>
+<div class="ico" style="background:${a.g}">${a.i}</div>
+<div class="in"><b>${esc(a.n)}</b><div class="sub">${esc(a.c)} • ${esc(a.price||'Grátis')}</div></div>
+<button class="obter" onclick="event.stopPropagation();openInstall('${a.id}')">${btn}</button></div>`}
+function render(){
+const cats=['Para Você','Jogos','Aplicativos','Arcade','Categorias','Ofertas'];
+$('tabs').innerHTML=cats.map(c=>`<button class="${filter===c||(c==='Arcade'&&filter==='Jogos')?'on':''}" onclick="tabGo('${c}')">${c}</button>`).join('');
+document.querySelectorAll('#botnav button[data-f]').forEach(b=>b.classList.toggle('on',b.dataset.f===filter));
+const items=all().filter(a=>(filter==='Para Você'||a.c===filter)&&(a.n+' '+a.c+' '+a.dev+' '+(a.sub||'')).toLowerCase().includes(query));
+const games=items.filter(a=>a.c==='Jogos'),apps=items.filter(a=>a.c!=='Jogos');
+$('games').innerHTML=(games.length?games:items).map(card).join('')||'<p style="color:var(--mut)">Nada encontrado.</p>';
+$('apps').innerHTML=(apps.length?apps:items).map(appCard).join('')||'<p style="color:var(--mut)">Nada encontrado.</p>';
+const catList=[['⚔️','Jogos'],['📱','Aplicativos'],['📚','Livros'],['🎵','Música'],['🛠️','Ferramentas'],['🎓','Educação']];
+$('cats').innerHTML=catList.map(([i,c])=>`<button class="${filter===c?'on':''}" onclick="setFilter('${c}')">${i} ${c}</button>`).join('');
+const free=items.filter(a=>!a.price||a.price.startsWith('Grátis'));
+const paid=items.filter(a=>a.price&&!a.price.startsWith('Grátis'));
+$('listFree').innerHTML=free.slice(0,6).map((a,i)=>rankLi(a,i,'OBTER')).join('')||'<p style="color:var(--mut);padding:14px 0">Nada aqui.</p>';
+$('listPaid').innerHTML=(paid.length?paid:items.slice(0,3)).map((a,i)=>rankLi(a,i,'INSTALAR')).join('');
+}
+function tabGo(c){if(c==='Categorias')return go('catsSec');if(c==='Ofertas')return go('rank');setFilter(c==='Arcade'?'Jogos':c)}
+function setFilter(c){filter=c;render();scrollTo({top:0,behavior:'smooth'})}
+$('q').oninput=e=>{query=e.target.value.toLowerCase();$('qm').value=e.target.value;render()};
+$('qm').oninput=e=>{query=e.target.value.toLowerCase();$('q').value=e.target.value;render()};
+function installApp(id){const a=all().find(x=>x.id===id);logHist('Abriu',a);toast('Abrindo '+a.n+'...');window.open(a.u,'_blank')}
+function openApp(id){
+const a=all().find(x=>x.id===id),r=ratings()[id]||0;
+const shots=[['▶','Jogue direto'],['📱','Celular e tablet'],['🖥️','PC e TV'],['✦','Sem baixar nada']];
+$('detail').innerHTML=`
+<div class="d-banner" style="background:radial-gradient(640px 320px at 82% 6%,#7c3aed66,transparent 65%),${a.g}">
+<div class="planet" style="width:120px;height:120px"></div><div class="mount"></div>${a.cover?`<img class="d-img" src="${a.cover}" alt="">`:`<div class="d-art">${a.i}</div>`}
+<div class="d-tools"><button class="iconbtn" onclick="closeDetail()" aria-label="Voltar">←</button><div class="sp"></div>
+<button class="iconbtn" onclick="shareApp('${a.id}')" aria-label="Compartilhar">⤴</button>
+<button class="iconbtn" onclick="toast('Adicionado à sua lista ♥')" aria-label="Salvar">🔖</button></div></div>
+<div class="d-wrap">
+<div class="d-head"><div class="d-ico" style="background:${a.cover?'url('+a.cover+') center/cover':a.g}">${a.cover?'':a.i}</div>
+<div><h1>${esc(a.n)}</h1><div class="dev">${esc(a.dev)} • ${esc(a.sub||a.c)}</div>
+<div class="badges" style="margin:12px 0 0"><span class="badge">♛ Escolha dos Editores</span><span class="badge">${esc(a.c)}</span></div></div></div>
+<div class="d-stats">
+<div><b>${r?r+'.0 <span class="st">★</span>':'— <span class="st">★</span>'}</b><span>${r?'Sua avaliação':'Sem avaliações ainda'}</span></div>
+<div><b>Web</b><span>Acesso direto</span></div>
+<div><b>${esc(a.price||'Grátis')}</b><span>Preço</span></div>
+<div><b>Leve</b><span>Abre no celular</span></div></div>
+<div class="installbox">
+<button class="opt rec" onclick="installInVerse('${a.id}')"><span class="tag">★ Recomendado</span><h3>Instalar na Play Verse</h3><p>Fica na sua biblioteca, em Meus Apps, pronto pra uso e salvo na sua conta.</p><span class="go">${isInstalled(a.id)?'✓ Instalado — abrir':'Instalar na Play Verse'}</span></button>
+<button class="opt" onclick="installOnPhone('${a.id}')"><span class="tag">Celular</span><h3>Instalar no celular</h3><p>Instala de verdade no aparelho: Android/Chrome pelo instalador do sistema ou download do arquivo. iPhone: Adicionar à Tela de Início.</p><span class="go">Instalar no celular</span></button></div>
+<div class="d-actions" style="margin-top:14px"><button class="btn ghost" onclick="toggleFav('${a.id}')">${isFav(a.id)?'♥ Favorito':'♡ Favoritar'}</button>
+<button class="btn ghost" onclick="installApp('${a.id}')">${a.c==='Jogos'?'▶ Jogar completo':'Abrir agora'}</button></div>
+<p class="d-note">Celular, tablet, PC e TV • ${esc(a.price||'Grátis')}</p>
+<section class="d-sec"><div class="shots">${shots.map(([i,t])=>`<div class="shot" style="background:${a.g}"><span>${i}</span><small>${t}</small></div>`).join('')}</div></section>
+${a.contents?`<section class="d-sec"><h2>Conteúdo completo</h2><p class="about" style="margin-bottom:14px">Todas as fases e capítulos deste jogo, em um só lugar. Comece pelo início ou escolha onde continuar.</p><div class="chapters">${a.contents.map(([t,d,u])=>`<button class="chapter" onclick="window.open('${u}','_blank')"><div><b>${esc(t)}</b><span>${esc(d)}</span></div><span class="play">▶</span></button>`).join('')}</div></section>`:''}
+<section class="d-sec"><h2>Sobre este ${a.c==='Jogos'?'Jogo':'App'} ›</h2><p class="about">${esc(a.d)}</p>
+<div style="margin-top:20px"><b style="font-size:14px">Seu progresso</b><div class="prog"><i style="width:${progressOf(a.id)}%"></i></div>
+<p style="color:var(--mut);font-size:13px;margin-top:8px">${progressOf(a.id)}% salvo na sua conta <button class="pill" onclick="bumpProgress('${a.id}')">+10%</button></p></div>
+<div class="tags">${(a.tags||[a.c]).map(t=>`<span>${esc(t)}</span>`).join('')}</div></section>
+<section class="d-sec"><h2>Eventos e Novidades</h2>
+<div class="event"><div class="ico" style="background:${a.g}">${a.i}</div>
+<div><b>Agora na Play Verse</b><p>${esc(a.n)} já está disponível na loja oficial da PVSR PLAY BY PVSR HOLDING TECH. Toque em Instalar e jogue direto, sem baixar arquivos.</p></div></div></section>
+<section class="d-sec"><h2>Avaliações e Notas</h2>
+<div class="rev"><div><div class="big">${r?r+'.0':'—'}</div><div class="of">de 5</div></div>
+<div><div class="stars">${[1,2,3,4,5].map(s=>`<button class="${s<=r?'on':''}" onclick="rate('${a.id}',${s})" aria-label="${s} estrelas">★</button>`).join('')}</div>
+<p style="color:var(--mut)">${r?'Sua avaliação: '+r+' de 5. Toque para mudar.':'Seja o primeiro a avaliar — toque nas estrelas.'}</p></div></div></section>
+</div>
+<div class="d-sticky"><button class="btn" onclick="installInVerse('${a.id}')">${isInstalled(a.id)?'Abrir':'Instalar na Play Verse ★'}</button>
+<span class="rate">${rateTxt(a)}</span></div>`;
+$('detail').classList.add('open');$('detail').scrollTop=0;document.body.style.overflow='hidden';
+}
+function closeDetail(){$('detail').classList.remove('open');document.body.style.overflow=''}
+function shareApp(id){const a=all().find(x=>x.id===id);if(navigator.share)navigator.share({title:a.n,text:a.n+' na Play Verse',url:a.u});else{navigator.clipboard&&navigator.clipboard.writeText(a.u);toast('Link copiado!')}}
+function rate(id,s){const r=ratings();r[id]=s;localStorage.setItem('pvsrRatings',JSON.stringify(r));if(window.PVBackend)PVBackend.queueSync(loadState());render();openApp(id);toast('Avaliação salva ★'+s)}
+function closeM(id){$(id).classList.remove('open')}
+function openPublish(){$('publish').classList.add('open')}
+function openAdmin(){$('admin').classList.add('open');renderAdmin()}
+async function renderAdmin(){
+if(window.PVBackend&&PVBackend.isEnabled()){
+ const st=PVBackend.status();
+ if(!st.user){$('pending').innerHTML='<p class="meta" style="padding:14px 0">Entre com a conta do ADM para ver a fila.</p>'}
+ else if(st.isAdmin){const r=await PVBackend.fetchPendingForAdmin();
+  $('pending').innerHTML=r.ok&&r.items.length?r.items.map(a=>`<div class="li"><div class="ico" style="background:${a.g}">${a.i}</div><div class="in"><b>${esc(a.n)}</b><div class="sub">${esc(a.c)} • ${esc(a.dev)} • ${esc(a.contactEmail||'')} • ${esc(a.u)}</div></div><button class="pill" onclick="approveRemote('${a.submissionId}')">Aprovar</button><button class="pill" onclick="rejectRemote('${a.submissionId}')">Recusar</button></div>`).join(''):'<p class="meta" style="padding:14px 0">Nenhum envio aguardando.</p>'}
+ else{$('pending').innerHTML='<p class="meta" style="padding:14px 0">A fila de aprovação é só do ADM. Seus envios estão abaixo.</p>'}
+ const mine=await PVBackend.fetchMySubmissions();
+ $('mine').innerHTML=mine.ok&&mine.items.length?mine.items.map(a=>`<div class="li">${a.status==='approved'?'✅':a.status==='rejected'?'❌':'⏳'} <b>${esc(a.n)}</b><span class="sub">${a.status==='approved'?'publicado':a.status==='rejected'?'recusado':'aguardando aprovação'}</span></div>`).join(''):'<p class="meta" style="padding:14px 0">Nenhum envio ainda.</p>';
+ return}
+const p=pendingL();
+$('pending').innerHTML=p.length?p.map((a,i)=>`<div class="li"><div class="ico" style="background:${a.g}">${a.i}</div><div class="in"><b>${esc(a.n)}</b><div class="sub">${esc(a.c)} • ${esc(a.dev)} • ${esc(a.u)}</div></div><button class="pill" onclick="approve(${i})">Aprovar</button><button class="pill" onclick="reject(${i})">Recusar</button></div>`).join(''):'<p class="meta" style="padding:14px 0">Nenhum envio aguardando.</p>';
+$('mine').innerHTML=[...approved().map(a=>`<div class="li">✅ <b>${esc(a.n)}</b><span class="sub">publicado</span></div>`),...p.map(a=>`<div class="li">⏳ <b>${esc(a.n)}</b><span class="sub">aguardando aprovação</span></div>`)].join('')||'<p class="meta" style="padding:14px 0">Nenhum envio ainda.</p>'}
+async function approveRemote(id){const r=await PVBackend.reviewSubmission(id,'approved');toast(r.ok?'Aprovado e publicado!':r.error);render();renderAdmin()}
+async function rejectRemote(id){const r=await PVBackend.reviewSubmission(id,'rejected');toast(r.ok?'Envio recusado.':r.error);renderAdmin()}
+function approve(i){const p=pendingL(),a=p.splice(i,1)[0],ap=approved();ap.push(a);localStorage.setItem('pvsrPending',JSON.stringify(p));localStorage.setItem('pvsrApproved',JSON.stringify(ap));render();renderAdmin();toast('Aprovado e publicado!')}
+function reject(i){const p=pendingL();p.splice(i,1);localStorage.setItem('pvsrPending',JSON.stringify(p));renderAdmin();toast('Envio recusado.')}
+let coverData='';$('pCover').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>coverData=r.result;r.readAsDataURL(f)};
+$('pubForm').onsubmit=async e=>{e.preventDefault();
+if(window.PVBackend&&PVBackend.isEnabled()){
+ if(!PVBackend.status().user){toast('Entre na sua conta para publicar e acompanhar a aprovação.');closeM('publish');openAccount();return}
+ const r=await PVBackend.submitApp({dev:$('pDev').value,email:$('pEmail').value,name:$('pName').value,cat:$('pCat').value,price:$('pPrice').value,icon:$('pIcon').value,desc:$('pDesc').value,url:$('pUrl').value,coverData:coverData});
+ if(!r.ok)return toast(r.error);
+ closeM('publish');e.target.reset();coverData='';toast(r.warning||'Enviado! Entra na loja após aprovação do ADM.');return}
+const a={id:'u'+Date.now(),n:$('pName').value,sub:$('pCat').value,c:$('pCat').value,i:$('pIcon').value||'🎮',g:'linear-gradient(140deg,#1e3a8a,#7c3aed)',d:$('pDesc').value,u:$('pUrl').value,dev:$('pDev').value,price:$('pPrice').value,cover:coverData};
+const p=pendingL();p.push(a);localStorage.setItem('pvsrPending',JSON.stringify(p));closeM('publish');toast('Enviado! Entra após aprovação do ADM.');e.target.reset();coverData=''};
+document.querySelectorAll('.modal').forEach(m=>m.onclick=e=>{if(e.target===m)m.classList.remove('open')});
+
+/* ===== CONTA / BIBLIOTECA / HISTÓRICO =====
+   Estruturado para Supabase: preencha SUPABASE_URL/ANON_KEY no lançamento
+   e troque loadState/saveState por chamadas REST/Auth do Supabase.
+   Neste teste, os dados ficam salvos neste aparelho, por conta. */
+const SUPABASE=window.PV_SUPABASE||{url:'',anonKey:''};
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){localStorage.setItem(k,JSON.stringify(v))}};
+const session=()=>store.get('pvSession',null);
+const users=()=>store.get('pvUsers',{});
+function stateKey(){const u=session();return 'pvState:'+(u?u.email:'visitante')}
+function loadState(){return store.get(stateKey(),{installed:[],favs:[],hist:[],progress:{},ratings:{}})}
+function saveState(st){store.set(stateKey(),st);if(window.PVBackend)PVBackend.queueSync(st)}
+async function hash(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('pv:'+t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+const isInstalled=id=>loadState().installed.includes(id);
+const isFav=id=>loadState().favs.includes(id);
+const progressOf=id=>loadState().progress[id]||0;
+function logHist(acao,a){const st=loadState();st.hist.unshift({acao,nome:a.n,quando:new Date().toLocaleString('pt-BR')});st.hist=st.hist.slice(0,60);saveState(st)}
+function showPage(p){$('pageStore').classList.toggle('on',p==='store');$('pageMine').classList.toggle('on',p==='mine');if(p==='mine')renderMine();scrollTo({top:0,behavior:'smooth'})}
+function myCard(a){return `<article class="appcard"><div class="ico" style="background:${a.g}">${a.i}</div>
+<div class="in" style="width:100%"><h3>${esc(a.n)}</h3><div class="sub">${esc(a.c)} • Pronto pra uso</div>
+<div class="prog"><i style="width:${progressOf(a.id)}%"></i></div>
+<div class="row" style="margin-top:12px"><button class="pill" onclick="installApp('${a.id}')">Abrir</button>
+<button class="pill" onclick="openApp('${a.id}')">Detalhes</button>
+<button class="pill" onclick="removeInstalled('${a.id}')">Remover</button></div></div></article>`}
+function renderMine(){const st=loadState(),u=session();
+$('mineSub').textContent=u?('Conta de '+u.nome+' • instalados na sua Play Verse, prontos pra uso.'):'Você está como visitante. Crie sua conta para salvar em todos os aparelhos.';
+const inst=st.installed.map(id=>all().find(a=>a.id===id)).filter(Boolean);
+$('myGrid').innerHTML=inst.map(myCard).join('');
+$('myEmpty').innerHTML=inst.length?'':'<div class="empty">Nenhum app instalado ainda.<br><button class="btn" style="margin-top:14px" onclick="showPage(\'store\')">Explorar a loja</button></div>';
+const favs=st.favs.map(id=>all().find(a=>a.id===id)).filter(Boolean);
+$('favGrid').innerHTML=favs.map(myCard).join('')||'<p style="color:var(--mut)">Nenhum favorito ainda.</p>';
+$('histList').innerHTML=st.hist.map(h=>`<li><b style="font-weight:500">${esc(h.acao)} — ${esc(h.nome)}</b><span>${esc(h.quando)}</span></li>`).join('')||'<li>Sem histórico ainda.</li>'}
+function clearHist(){const st=loadState();st.hist=[];saveState(st);renderMine();toast('Histórico limpo.')}
+function removeInstalled(id){const st=loadState();st.installed=st.installed.filter(x=>x!==id);saveState(st);renderMine();toast('Removido da sua Play Verse.')}
+function toggleFav(id){const st=loadState();st.favs=st.favs.includes(id)?st.favs.filter(x=>x!==id):[...st.favs,id];saveState(st);openApp(id);toast(st.favs.includes(id)?'♥ Favoritado':'Removido dos favoritos')}
+function bumpProgress(id){const st=loadState();st.progress[id]=Math.min(100,(st.progress[id]||0)+10);saveState(st);openApp(id);toast('Progresso salvo: '+st.progress[id]+'%')}
+function downloadAnim(a,done){const dl=$('dl');$('dlIco').style.background=a.cover?'url('+a.cover+') center/cover':a.g;$('dlIco').textContent=a.cover?'':a.i;$('dlName').textContent=a.n;dl.classList.add('open');let p=0;const iv=setInterval(()=>{p=Math.min(100,p+Math.random()*9+3);$('dlFill').style.width=p+'%';$('dlPct').textContent=Math.floor(p)+'%';$('dlStage').textContent=p<55?'Baixando':p<88?'Instalando':'Finalizando';$('dlSub').textContent=p<55?'Baixando o jogo completo, todas as fases…':p<88?'Instalando e salvando na sua conta…':'Quase pronto…';if(p>=100){clearInterval(iv);$('dlStage').textContent='Concluído ✓';$('dlSub').textContent='Pronto pra usar!';setTimeout(()=>{dl.classList.remove('open');done&&done()},650)}},150)}
+function installInVerse(id){const a=all().find(x=>x.id===id);closeM('installModal');downloadAnim(a,()=>{const st=loadState();if(!st.installed.includes(id)){st.installed.push(id);saveState(st)}logHist('Instalou na Play Verse',a);toast('✓ '+a.n+' instalado na sua Play Verse');showPage('mine')})}
+const isIOS=()=>/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const isStandalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+function phoneHelp(a,msg){$('installBody').innerHTML=`<h2>Instalar ${esc(a.n)} no celular</h2><p class="meta">${msg}</p><div class="installbox"><button class="opt rec" onclick="installInVerse('${a.id}')"><span class="tag">★ Recomendado</span><h3>Instalar na Play Verse</h3><p>Fica em Meus Apps, pronto pra uso, salvo na sua conta.</p><span class="go">Instalar na Play Verse</span></button><button class="opt" onclick="closeM('installModal')"><h3>Entendi</h3><p>Nada foi instalado ainda — sem fingir instalação.</p><span class="go">Voltar</span></button></div>`;$('installModal').classList.add('open')}
+async function installOnPhone(id){const a=all().find(x=>x.id===id);closeM('installModal');
+const file=a.apk||a.file||(/\.(apk|aab|ipa|zip|exe|msi|dmg)(\?|$)/i.test(a.u||'')?a.u:null);
+if(file){downloadAnim(a,()=>{const l=document.createElement('a');l.href=file;l.download='';l.rel='noopener';document.body.appendChild(l);l.click();l.remove();logHist('Baixou arquivo para instalar no celular',a);toast('Download iniciado — abra o arquivo baixado para concluir a instalação.')});return}
+if(a.pwa){downloadAnim(a,()=>{location.href=a.pwa+(a.pwa.includes('?')?'&':'?')+'install=1'});return}
+if(isIOS()){phoneHelp(a,'No iPhone/iPad a Apple não permite instalador direto pelo site: toque em Compartilhar ⤴ e depois em “Adicionar à Tela de Início”. Aí ele entra como aplicativo, com ícone próprio.');return}
+phoneHelp(a,'Este app ainda não tem arquivo de instalação (APK) nem instalador PWA próprio, então o navegador não consegue instalar ele direto daqui — e abrir o site não é instalar. Quando o desenvolvedor enviar o APK/PWA, este botão instala de verdade pelo Android/Chrome.')}
+function openInstall(id){const a=all().find(x=>x.id===id);
+$('installBody').innerHTML=`<h2>Instalar ${esc(a.n)}</h2><p class="meta">Escolha onde instalar:</p>
+<div class="installbox">
+<button class="opt rec" onclick="installInVerse('${a.id}')"><span class="tag">★ Recomendado</span><h3>Na Play Verse</h3><p>Fica em Meus Apps, pronto pra uso, com progresso, favoritos e histórico salvos na sua conta.</p><span class="go">${isInstalled(a.id)?'✓ Já instalado':'Instalar na Play Verse'}</span></button>
+<button class="opt" onclick="installOnPhone('${a.id}')"><span class="tag">Aparelho</span><h3>No celular</h3><p>Instala de verdade no aparelho pelo instalador do Android/Chrome ou baixa o arquivo do app. No iPhone, Adicionar à Tela de Início.</p><span class="go">Instalar no celular</span></button></div>`;
+$('installModal').classList.add('open')}
+/* PWA: instalar a própria Play Verse */
+let deferredPrompt=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e});
+addEventListener('appinstalled',()=>{deferredPrompt=null;toast('✓ Play Verse instalada no celular')});
+async function installStore(){if(isStandalone())return toast('✓ A Play Verse já está instalada neste aparelho');
+if(deferredPrompt){const p=deferredPrompt;deferredPrompt=null;p.prompt();const r=await p.userChoice;
+toast(r.outcome==='accepted'?'Instalando a Play Verse no celular…':'Instalação cancelada — nada foi instalado');return}
+if(isIOS())return toast('No Safari: Compartilhar ⤴ → “Adicionar à Tela de Início”.');
+toast('Instalador não liberado pelo navegador agora. No Chrome Android: menu ⋮ → “Instalar aplicativo”. Nada foi instalado ainda.')}
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+/* Conta */
+function openAccount(){const u=session();
+$('accountBody').innerHTML=u?`<div class="prof"><div class="avatar2">${esc(u.nome[0].toUpperCase())}</div>
+<div><h2 style="margin:0">${esc(u.nome)}</h2><p class="meta">${esc(u.email)}</p></div></div>
+<p class="meta" style="margin-top:16px">Biblioteca, instalados, favoritos, avaliações, progresso e histórico salvos na sua conta${SUPABASE.url?' e sincronizados.':' neste aparelho (teste) — sincronização entre aparelhos entra com o backend no lançamento.'}</p>
+<div class="installbox"><button class="opt rec" onclick="closeM('account');showPage('mine')"><h3>Meus Apps</h3><p>Instalados e prontos pra uso.</p><span class="go">Abrir</span></button>
+<button class="opt" onclick="logout()"><h3>Sair da conta</h3><p>Seus dados continuam salvos.</p><span class="go">Sair</span></button></div>`
+:`<h2>Sua conta Play Verse</h2><p class="meta">Salve biblioteca, instalados, favoritos, avaliações, progresso e histórico.</p>
+<form id="accForm"><label>Nome</label><input id="accNome" placeholder="Seu nome">
+<label>E-mail*</label><input required type="email" id="accEmail">
+<label>Senha*</label><input required type="password" id="accSenha" minlength="6">
+<button class="btn" style="width:100%;margin-top:18px">Entrar / Criar conta</button></form>
+<p class="meta" style="margin-top:12px">Primeiro acesso cria a conta automaticamente.</p>`;
+$('account').classList.add('open');
+const f=$('accForm');if(f)f.onsubmit=async e=>{e.preventDefault();
+const email=$('accEmail').value.trim().toLowerCase(),nome=$('accNome').value.trim();
+if(window.PVBackend&&PVBackend.isEnabled()){
+ let r=await PVBackend.signIn(email,$('accSenha').value);
+ if(!r.ok&&nome)r=await PVBackend.signUp(email,$('accSenha').value,nome);
+ if(!r.ok)return toast(r.error);
+ if(r.needsConfirmation)return toast('Conta criada! Confirme pelo link no seu e-mail e entre. (Se já tinha conta, a senha estava errada.)');
+ toast('Bem-vindo, '+((r.user&&r.user.nome)||nome)+'!');closeM('account');renderMine();render();return}
+const h=await hash($('accSenha').value),us=users();
+if(us[email]&&us[email].h!==h)return toast('Senha incorreta para esta conta.');
+if(!us[email]){if(!nome)return toast('Informe seu nome para criar a conta.');us[email]={nome,h};store.set('pvUsers',us);toast('✓ Conta criada. Bem-vindo, '+nome+'!')}
+else toast('Bem-vindo de volta, '+us[email].nome+'!');
+store.set('pvSession',{email,nome:us[email].nome});closeM('account');renderMine()}}
+function logout(){localStorage.removeItem('pvSession');if(window.PVBackend)PVBackend.signOut();closeM('account');toast('Você saiu da conta.');renderMine()}
+render();
+if(window.PVBackend)PVBackend.init({onCatalog:apps=>{remoteApproved=apps;render();renderMine()},onState:()=>{render();renderMine()},onAuth:()=>{renderMine()}});
+const _q=new URLSearchParams(location.search);if(_q.get("app"))openApp(_q.get("app"));if(_q.get("dl"))setTimeout(()=>downloadAnim(all().find(x=>x.id===_q.get("dl"))),400);
+</script></body></html>

@@ -1,0 +1,29 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Instalar ars'goetia Reino das sombras — Play Verse</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#050505"><link rel="apple-touch-icon" href="icon-192.png"><style>
+*{box-sizing:border-box}body{margin:0;background:#050505;color:#fff;font-family:system-ui,-apple-system,sans-serif;text-align:center;padding:40px 22px 56px}img{width:112px;height:112px;border-radius:26px;box-shadow:0 18px 50px #000}h1{font-size:28px;line-height:1.15;margin:20px auto 8px;max-width:520px}p{color:#bbb;line-height:1.55;max-width:480px;margin:10px auto}button,a.btn{display:block;width:100%;max-width:420px;margin:14px auto;padding:17px;border:0;border-radius:16px;background:#fff;color:#000;font-weight:800;font-size:17px;text-decoration:none;cursor:pointer}a.btn{background:#1c1c1e;color:#fff;border:1px solid #333;font-size:15px;padding:14px}#msg{min-height:72px;background:#111;border:1px solid #2a2a2a;border-radius:16px;padding:16px;text-align:left}#barWrap{display:none;max-width:420px;margin:16px auto;background:#1c1c1e;border-radius:99px;overflow:hidden;height:12px}#bar{height:100%;width:0;background:linear-gradient(90deg,#d4af37,#fff);transition:width .25s}#pct{color:#d4af37;font-weight:800;min-height:22px}
+</style></head><body><img src="icon-512.png" alt=""><h1>ars'goetia Reino das sombras</h1><p>Instale no celular como aplicativo da Play Verse. Esta tela fica aqui até você concluir — ela não abre o site sozinha.</p>
+<button id="install" type="button">Instalar no celular</button>
+<div id="barWrap"><div id="bar"></div></div><div id="pct"></div>
+<p id="msg">Preparando o instalador…</p>
+<a class="btn" href="../../">← Voltar pra Play Verse</a>
+<a class="btn" href="https://projetos-3d-nu.vercel.app/goetia-godot-v5-4-test/">Abrir agora sem instalar</a>
+<script>
+const target="https://projetos-3d-nu.vercel.app/goetia-godot-v5-4-test/";
+const q=new URLSearchParams(location.search);
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+// SÓ abre o destino quando a pessoa toca no ícone já instalado (start_url ?abrir=1).
+// Vindo do botão "Instalar no celular" (?install=1), NUNCA redireciona.
+if(q.get('abrir')==='1'&&standalone&&q.get('install')!=='1'){location.replace(target)}
+let promptEvent=null;
+const msg=document.getElementById('msg'),btn=document.getElementById('install');
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();promptEvent=e;msg.textContent='Pronto: toque em “Instalar no celular” e confirme na janela do sistema.'});
+addEventListener('appinstalled',()=>{msg.textContent='✓ Instalado! Abra pelo ícone novo na tela inicial do celular.';btn.textContent='✓ Instalado no celular'});
+const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+setTimeout(()=>{if(!promptEvent&&q.get('abrir')!=='1')msg.innerHTML=ios?'No iPhone/iPad: toque em <b>Compartilhar ⤴</b> e depois em <b>“Adicionar à Tela de Início”</b>. Fique nesta tela até terminar.':'Se a janela de instalação não abrir ao tocar no botão: no Chrome Android toque em <b>⋮</b> → <b>“Instalar aplicativo”</b> (ou “Adicionar à tela inicial”). Fique nesta tela — nada foi instalado ainda.'},1200);
+function animar(){const w=document.getElementById('barWrap'),b=document.getElementById('bar'),pc=document.getElementById('pct');w.style.display='block';let p=0;const iv=setInterval(()=>{p=Math.min(92,p+Math.random()*14+6);b.style.width=p+'%';pc.textContent='Baixando e instalando… '+Math.floor(p)+'%';if(p>=92)clearInterval(iv)},180);return()=>{clearInterval(iv);b.style.width='100%';pc.textContent='Concluído ✓'}}
+btn.onclick=async()=>{
+  if(promptEvent){const done=animar();const ev=promptEvent;promptEvent=null;ev.prompt();const r=await ev.userChoice;done();
+    msg.textContent=r.outcome==='accepted'?'✓ Instalando… quando terminar, abra pelo ícone na tela inicial.':'Instalação cancelada — nada foi instalado. Você continua nesta tela e pode tentar de novo.';return}
+  msg.innerHTML=ios?'No iPhone/iPad: toque em <b>Compartilhar ⤴</b> e depois em <b>“Adicionar à Tela de Início”</b>.':'O navegador ainda não liberou a janela automática. No Chrome Android: toque em <b>⋮</b> → <b>“Instalar aplicativo”</b>. Você continua nesta tela; nada foi instalado ainda e o site não vai abrir sozinho.';
+};
+</script></body></html>
