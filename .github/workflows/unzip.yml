@@ -1,0 +1,21 @@
+name: unzip
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          unzip -o pvsr-play-verse-raiz.zip
+          if [ ! -f index.html ]; then d=$(find . -maxdepth 3 -name index.html | head -1 | xargs dirname); echo "moving from $d"; cp -a "$d"/. .; rm -rf "$d"; fi
+          rm -f pvsr-play-verse-raiz.zip
+          rm -f .github/workflows/unzip.yml
+          ls -la
+          test -f index.html
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Unzip Play Verse to root"
+          git push
